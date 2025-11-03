@@ -62,14 +62,9 @@ class CkanMessage:
             f.write(self.body)
 
     def commit_metadata(self):
-        index = self.ckan_meta.index
-        index.add([self.mod_file.as_posix()])
-        commit = index.commit(
-            'NetKAN generated mods - {}'.format(self.mod_version)
-        )
-        logging.info('Committing {}'.format(self.mod_version))
-        self.indexed = True
-        return commit
+        """TODO: Implement this function"""
+        self.ckan_meta.index.add([str(self.mod_file)])
+        self.ckan_meta.index.commit(f"NetKAN inflated: {self.ModIdentifier}")
 
     @contextmanager
     def change_branch(self):
