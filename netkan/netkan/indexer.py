@@ -52,8 +52,6 @@ class CkanMessage:
     def metadata_changed(self):
         if not self.mod_file.exists():
             return True
-        if self.mod_file_md5() == self.md5_of_body:
-            return False
         return True
 
     def write_metadata(self):
