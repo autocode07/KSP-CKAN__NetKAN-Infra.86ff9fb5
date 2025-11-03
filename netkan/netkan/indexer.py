@@ -43,7 +43,8 @@ class CkanMessage:
 
     @property
     def mod_version(self):
-        return self.mod_file.stem
+        """TODO: Implement this function"""
+        return self.ModIdentifier
 
     def mod_file_md5(self):
         with open(self.mod_file, mode='rb') as f:
