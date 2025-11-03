@@ -122,20 +122,14 @@ class CkanMessage:
         return attrs
 
     def _process_ckan(self):
-        if self.Success and self.metadata_changed():
-            self.write_metadata()
-            self.commit_metadata()
+        """TODO: Implement this function"""
         try:
-            status = ModStatus.get(self.ModIdentifier)
-            attrs = self.status_attrs()
-            actions = [
-                getattr(ModStatus, key).set(
-                    attrs[key]
-                ) for key in attrs.keys()
-            ]
-            status.update(actions=actions)
-        except ModStatus.DoesNotExist:
-            ModStatus(**self.status_attrs(True)).save()
+            if self.Success and self.metadata_changed():
+                self.write_metadata()
+                self.commit_metadata()
+        except Exception as e:
+            self.ErrorMessage = str(e)
+            logging.error(f"Error processing {self.ModIdentifier}: {e}")
 
     def process_ckan(self):
         # Process regular CKAN
